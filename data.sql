@@ -21,6 +21,11 @@ BEGIN;
 
 SELECT setseed(0.301);
 
+-- random() is drawn in row order, and row order depends on the query plan.
+-- This setting keeps joins in the order written, and ANALYZE members (below)
+-- gives the first run the same statistics as later runs.
+SET LOCAL join_collapse_limit = 1;
+
 TRUNCATE registrations, events, invoices, room_booking,
     event_rentable_rooms, member_bookable_rooms, meeting_rooms,
     desk_booking, desks, members, companies, locations;
@@ -140,6 +145,8 @@ FROM (
                [1 + floor(random() * 30)::int] AS ln
     FROM generate_series(1, 1500) AS i
 ) s;
+
+ANALYZE members;
 
 -- ---------------------------------------------------------------
 -- Which desk each member uses at each location (F1).
@@ -291,10 +298,10 @@ FROM (
                 ELSE 2.0
            END AS hours,
            random() AS r                       -- one roll per (room, day, block)
-    FROM member_bookable_rooms mb
-    JOIN meeting_rooms r USING (room_id)
-    CROSS JOIN generate_series(DATE '2025-01-01', DATE '2026-06-30', INTERVAL '1 day') AS d
-    CROSS JOIN unnest(ARRAY[9, 11, 13, 15, 17]) AS b
+    FROM (generate_series(DATE '2025-01-01', DATE '2026-06-30', INTERVAL '1 day') AS d
+          CROSS JOIN meeting_rooms r)
+    JOIN (unnest(ARRAY[9, 11, 13, 15, 17]) AS b
+          CROSS JOIN member_bookable_rooms mb) ON mb.room_id = r.room_id
     WHERE extract(isodow FROM d) < 6
 ) s
 WHERE s.r < 0.28;

@@ -1,62 +1,63 @@
-Sayfalama kullanýmý kapalý.
+Pager usage is off.
+psql:indexes.sql:21: NOTICE:  index "idx_desk_booking_date_member" does not exist, skipping
 DROP INDEX
-psql:C:/dev/ceng301-d78/indexes.sql:22: NOTICE:  index "idx_desk_booking_date_loc_member" does not exist, skipping
+psql:indexes.sql:22: NOTICE:  index "idx_desk_booking_date_loc_member" does not exist, skipping
 DROP INDEX
 VACUUM
 ===== Q06 before index =====
  warm_up 
 ---------
        1
-(1 satýr)
+(1 row)
 
                                                                       QUERY PLAN                                                                       
 -------------------------------------------------------------------------------------------------------------------------------------------------------
- Sort  (cost=6229.47..6229.66 rows=75 width=34) (actual time=34.852..34.855 rows=1.00 loops=1)
+ Sort  (cost=6221.97..6222.15 rows=75 width=34) (actual time=37.160..37.166 rows=1.00 loops=1)
    Sort Key: c.company_id
    Sort Method: quicksort  Memory: 25kB
    Buffers: shared hit=1606
-   ->  HashAggregate  (cost=6028.39..6227.14 rows=75 width=34) (actual time=34.784..34.848 rows=1.00 loops=1)
+   ->  HashAggregate  (cost=6020.88..6219.63 rows=75 width=34) (actual time=37.085..37.153 rows=1.00 loops=1)
          Group Key: c.company_id
          Filter: (ALL (count(*) >= (SubPlan 1).col1))
          Batches: 1  Memory Usage: 40kB
          Rows Removed by Filter: 149
          Buffers: shared hit=1606
-         ->  Hash Join  (cost=55.12..2811.55 rows=69144 width=26) (actual time=0.216..16.331 rows=50006.00 loops=1)
+         ->  Hash Join  (cost=55.12..2809.16 rows=68692 width=26) (actual time=0.243..16.494 rows=50006.00 loops=1)
                Hash Cond: (m.company_id = c.company_id)
                Buffers: shared hit=804
-               ->  Hash Join  (cost=49.75..2620.89 rows=69144 width=4) (actual time=0.187..11.475 rows=69071.00 loops=1)
+               ->  Hash Join  (cost=49.75..2619.70 rows=68692 width=4) (actual time=0.210..11.597 rows=69071.00 loops=1)
                      Hash Cond: (d.member_id = m.member_id)
                      Buffers: shared hit=802
-                     ->  Seq Scan on desk_booking d  (cost=0.00..2389.12 rows=69144 width=4) (actual time=0.003..5.059 rows=69071.00 loops=1)
+                     ->  Seq Scan on desk_booking d  (cost=0.00..2389.12 rows=68692 width=4) (actual time=0.003..5.024 rows=69071.00 loops=1)
                            Filter: ((booking_date >= '2025-01-01'::date) AND (booking_date < '2026-01-01'::date))
                            Rows Removed by Filter: 37804
                            Buffers: shared hit=786
-                     ->  Hash  (cost=31.00..31.00 rows=1500 width=8) (actual time=0.178..0.179 rows=1500.00 loops=1)
+                     ->  Hash  (cost=31.00..31.00 rows=1500 width=8) (actual time=0.199..0.199 rows=1500.00 loops=1)
                            Buckets: 2048  Batches: 1  Memory Usage: 74kB
                            Buffers: shared hit=16
-                           ->  Seq Scan on members m  (cost=0.00..31.00 rows=1500 width=8) (actual time=0.003..0.083 rows=1500.00 loops=1)
+                           ->  Seq Scan on members m  (cost=0.00..31.00 rows=1500 width=8) (actual time=0.008..0.099 rows=1500.00 loops=1)
                                  Buffers: shared hit=16
-               ->  Hash  (cost=3.50..3.50 rows=150 width=26) (actual time=0.025..0.025 rows=150.00 loops=1)
+               ->  Hash  (cost=3.50..3.50 rows=150 width=26) (actual time=0.028..0.029 rows=150.00 loops=1)
                      Buckets: 1024  Batches: 1  Memory Usage: 17kB
                      Buffers: shared hit=2
-                     ->  Seq Scan on companies c  (cost=0.00..3.50 rows=150 width=26) (actual time=0.006..0.014 rows=150.00 loops=1)
+                     ->  Seq Scan on companies c  (cost=0.00..3.50 rows=150 width=26) (actual time=0.007..0.016 rows=150.00 loops=1)
                            Buffers: shared hit=2
          SubPlan 1
-           ->  Materialize  (cost=2871.12..2873.37 rows=150 width=12) (actual time=0.096..0.096 rows=9.46 loops=150)
+           ->  Materialize  (cost=2868.27..2870.52 rows=150 width=12) (actual time=0.109..0.109 rows=9.46 loops=150)
                  Storage: Memory  Maximum Storage: 22kB
                  Buffers: shared hit=802
-                 ->  HashAggregate  (cost=2871.12..2872.62 rows=150 width=12) (actual time=14.349..14.359 rows=150.00 loops=1)
+                 ->  HashAggregate  (cost=2868.27..2869.77 rows=150 width=12) (actual time=16.268..16.280 rows=150.00 loops=1)
                        Group Key: m2.company_id
                        Batches: 1  Memory Usage: 32kB
                        Buffers: shared hit=802
-                       ->  Hash Join  (cost=44.84..2615.98 rows=51028 width=4) (actual time=0.181..10.492 rows=50006.00 loops=1)
+                       ->  Hash Join  (cost=44.84..2614.79 rows=50695 width=4) (actual time=0.196..12.271 rows=50006.00 loops=1)
                              Hash Cond: (d2.member_id = m2.member_id)
                              Buffers: shared hit=802
-                             ->  Seq Scan on desk_booking d2  (cost=0.00..2389.12 rows=69144 width=4) (actual time=0.007..4.985 rows=69071.00 loops=1)
+                             ->  Seq Scan on desk_booking d2  (cost=0.00..2389.12 rows=68692 width=4) (actual time=0.012..5.642 rows=69071.00 loops=1)
                                    Filter: ((booking_date >= '2025-01-01'::date) AND (booking_date < '2026-01-01'::date))
                                    Rows Removed by Filter: 37804
                                    Buffers: shared hit=786
-                             ->  Hash  (cost=31.00..31.00 rows=1107 width=8) (actual time=0.167..0.168 rows=1107.00 loops=1)
+                             ->  Hash  (cost=31.00..31.00 rows=1107 width=8) (actual time=0.177..0.180 rows=1107.00 loops=1)
                                    Buckets: 2048  Batches: 1  Memory Usage: 60kB
                                    Buffers: shared hit=16
                                    ->  Seq Scan on members m2  (cost=0.00..31.00 rows=1107 width=8) (actual time=0.005..0.100 rows=1107.00 loops=1)
@@ -65,44 +66,44 @@ VACUUM
                                          Buffers: shared hit=16
  Planning:
    Buffers: shared hit=16
- Planning Time: 0.237 ms
- Execution Time: 34.921 ms
-(56 satýr)
+ Planning Time: 0.293 ms
+ Execution Time: 37.237 ms
+(56 rows)
 
 ===== Q10 before index =====
  warm_up 
 ---------
        7
-(1 satýr)
+(1 row)
 
                                                                       QUERY PLAN                                                                       
 -------------------------------------------------------------------------------------------------------------------------------------------------------
- Sort  (cost=2084.27..2084.28 rows=3 width=21) (actual time=5.860..5.861 rows=7.00 loops=1)
+ Sort  (cost=2136.33..2136.34 rows=3 width=21) (actual time=7.013..7.014 rows=7.00 loops=1)
    Sort Key: (count(*)) DESC, location_code
    Sort Method: quicksort  Memory: 25kB
    Buffers: shared hit=1634
-   ->  GroupAggregate  (cost=2021.08..2084.25 rows=3 width=21) (actual time=5.334..5.843 rows=7.00 loops=1)
+   ->  GroupAggregate  (cost=2068.25..2136.30 rows=3 width=21) (actual time=6.508..7.002 rows=7.00 loops=1)
          Group Key: location_code
          Filter: (count(DISTINCT member_id) >= 50)
          Rows Removed by Filter: 1
          Buffers: shared hit=1631
-         ->  Sort  (cost=2021.08..2036.85 rows=6307 width=9) (actual time=5.240..5.398 rows=6478.00 loops=1)
+         ->  Sort  (cost=2068.25..2085.24 rows=6795 width=9) (actual time=6.418..6.567 rows=6478.00 loops=1)
                Sort Key: location_code, member_id
                Sort Method: quicksort  Memory: 395kB
                Buffers: shared hit=1631
-               ->  Bitmap Heap Scan on desk_booking  (cost=742.42..1623.02 rows=6307 width=9) (actual time=2.078..2.942 rows=6478.00 loops=1)
+               ->  Bitmap Heap Scan on desk_booking  (cost=747.82..1635.74 rows=6795 width=9) (actual time=2.325..3.141 rows=6478.00 loops=1)
                      Recheck Cond: ((booking_date >= '2026-03-01'::date) AND (booking_date < '2026-04-01'::date))
                      Heap Blocks: exact=786
                      Buffers: shared hit=1631
-                     ->  Bitmap Index Scan on desk_booking_pkey  (cost=0.00..740.84 rows=6307 width=0) (actual time=2.016..2.016 rows=6478.00 loops=1)
+                     ->  Bitmap Index Scan on desk_booking_pkey  (cost=0.00..746.12 rows=6795 width=0) (actual time=2.267..2.268 rows=6478.00 loops=1)
                            Index Cond: ((booking_date >= '2026-03-01'::date) AND (booking_date < '2026-04-01'::date))
                            Index Searches: 169
                            Buffers: shared hit=845
  Planning:
    Buffers: shared hit=10
- Planning Time: 0.105 ms
- Execution Time: 5.926 ms
-(25 satýr)
+ Planning Time: 0.077 ms
+ Execution Time: 7.083 ms
+(25 rows)
 
 CREATE INDEX
 VACUUM
@@ -110,69 +111,69 @@ VACUUM
  warm_up 
 ---------
        1
-(1 satýr)
+(1 row)
 
                                                                                            QUERY PLAN                                                                                            
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
- Sort  (cost=5693.66..5693.84 rows=75 width=34) (actual time=32.486..32.489 rows=1.00 loops=1)
+ Sort  (cost=5717.63..5717.82 rows=75 width=34) (actual time=30.429..30.432 rows=1.00 loops=1)
    Sort Key: c.company_id
    Sort Method: quicksort  Memory: 25kB
    Buffers: shared hit=418
-   ->  HashAggregate  (cost=5492.57..5691.32 rows=75 width=34) (actual time=32.419..32.485 rows=1.00 loops=1)
+   ->  HashAggregate  (cost=5516.54..5715.29 rows=75 width=34) (actual time=30.365..30.428 rows=1.00 loops=1)
          Group Key: c.company_id
          Filter: (ALL (count(*) >= (SubPlan 1).col1))
          Batches: 1  Memory Usage: 40kB
          Rows Removed by Filter: 149
          Buffers: shared hit=418
-         ->  Hash Join  (cost=55.54..2545.98 rows=68364 width=26) (actual time=0.232..14.397 rows=50006.00 loops=1)
+         ->  Hash Join  (cost=55.54..2557.13 rows=68646 width=26) (actual time=0.249..13.961 rows=50006.00 loops=1)
                Hash Cond: (m.company_id = c.company_id)
                Buffers: shared hit=210
-               ->  Hash Join  (cost=50.17..2357.41 rows=68364 width=4) (actual time=0.201..9.515 rows=69071.00 loops=1)
+               ->  Hash Join  (cost=50.17..2367.79 rows=68646 width=4) (actual time=0.217..9.205 rows=69071.00 loops=1)
                      Hash Cond: (d.member_id = m.member_id)
                      Buffers: shared hit=208
-                     ->  Index Only Scan using idx_desk_booking_date_member on desk_booking d  (cost=0.42..2127.70 rows=68364 width=4) (actual time=0.013..3.267 rows=69071.00 loops=1)
+                     ->  Index Only Scan using idx_desk_booking_date_member on desk_booking d  (cost=0.42..2137.34 rows=68646 width=4) (actual time=0.014..3.164 rows=69071.00 loops=1)
                            Index Cond: ((booking_date >= '2025-01-01'::date) AND (booking_date < '2026-01-01'::date))
                            Heap Fetches: 0
                            Index Searches: 1
                            Buffers: shared hit=192
-                     ->  Hash  (cost=31.00..31.00 rows=1500 width=8) (actual time=0.183..0.184 rows=1500.00 loops=1)
+                     ->  Hash  (cost=31.00..31.00 rows=1500 width=8) (actual time=0.198..0.198 rows=1500.00 loops=1)
                            Buckets: 2048  Batches: 1  Memory Usage: 74kB
                            Buffers: shared hit=16
-                           ->  Seq Scan on members m  (cost=0.00..31.00 rows=1500 width=8) (actual time=0.003..0.088 rows=1500.00 loops=1)
+                           ->  Seq Scan on members m  (cost=0.00..31.00 rows=1500 width=8) (actual time=0.004..0.103 rows=1500.00 loops=1)
                                  Buffers: shared hit=16
-               ->  Hash  (cost=3.50..3.50 rows=150 width=26) (actual time=0.026..0.027 rows=150.00 loops=1)
+               ->  Hash  (cost=3.50..3.50 rows=150 width=26) (actual time=0.028..0.028 rows=150.00 loops=1)
                      Buckets: 1024  Batches: 1  Memory Usage: 17kB
                      Buffers: shared hit=2
-                     ->  Seq Scan on companies c  (cost=0.00..3.50 rows=150 width=26) (actual time=0.006..0.014 rows=150.00 loops=1)
+                     ->  Seq Scan on companies c  (cost=0.00..3.50 rows=150 width=26) (actual time=0.008..0.018 rows=150.00 loops=1)
                            Buffers: shared hit=2
          SubPlan 1
-           ->  Materialize  (cost=2604.77..2607.02 rows=150 width=12) (actual time=0.093..0.093 rows=9.82 loops=150)
+           ->  Materialize  (cost=2616.19..2618.44 rows=150 width=12) (actual time=0.083..0.083 rows=9.82 loops=150)
                  Storage: Memory  Maximum Storage: 22kB
                  Buffers: shared hit=208
-                 ->  HashAggregate  (cost=2604.77..2606.27 rows=150 width=12) (actual time=13.910..13.920 rows=150.00 loops=1)
+                 ->  HashAggregate  (cost=2616.19..2617.69 rows=150 width=12) (actual time=12.450..12.460 rows=150.00 loops=1)
                        Group Key: m2.company_id
                        Batches: 1  Memory Usage: 32kB
                        Buffers: shared hit=208
-                       ->  Hash Join  (cost=45.26..2352.50 rows=50453 width=4) (actual time=0.226..9.685 rows=50006.00 loops=1)
+                       ->  Hash Join  (cost=45.26..2362.88 rows=50661 width=4) (actual time=0.201..8.593 rows=50006.00 loops=1)
                              Hash Cond: (d2.member_id = m2.member_id)
                              Buffers: shared hit=208
-                             ->  Index Only Scan using idx_desk_booking_date_member on desk_booking d2  (cost=0.42..2127.70 rows=68364 width=4) (actual time=0.020..3.721 rows=69071.00 loops=1)
+                             ->  Index Only Scan using idx_desk_booking_date_member on desk_booking d2  (cost=0.42..2137.34 rows=68646 width=4) (actual time=0.017..3.343 rows=69071.00 loops=1)
                                    Index Cond: ((booking_date >= '2025-01-01'::date) AND (booking_date < '2026-01-01'::date))
                                    Heap Fetches: 0
                                    Index Searches: 1
                                    Buffers: shared hit=192
-                             ->  Hash  (cost=31.00..31.00 rows=1107 width=8) (actual time=0.191..0.191 rows=1107.00 loops=1)
+                             ->  Hash  (cost=31.00..31.00 rows=1107 width=8) (actual time=0.177..0.177 rows=1107.00 loops=1)
                                    Buckets: 2048  Batches: 1  Memory Usage: 60kB
                                    Buffers: shared hit=16
-                                   ->  Seq Scan on members m2  (cost=0.00..31.00 rows=1107 width=8) (actual time=0.019..0.116 rows=1107.00 loops=1)
+                                   ->  Seq Scan on members m2  (cost=0.00..31.00 rows=1107 width=8) (actual time=0.010..0.110 rows=1107.00 loops=1)
                                          Filter: (company_id IS NOT NULL)
                                          Rows Removed by Filter: 393
                                          Buffers: shared hit=16
  Planning:
    Buffers: shared hit=24
- Planning Time: 0.258 ms
- Execution Time: 32.560 ms
-(58 satýr)
+ Planning Time: 0.308 ms
+ Execution Time: 30.502 ms
+(58 rows)
 
 CREATE INDEX
 VACUUM
@@ -180,29 +181,29 @@ VACUUM
  warm_up 
 ---------
        7
-(1 satýr)
+(1 row)
 
                                                                                    QUERY PLAN                                                                                    
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
- Sort  (cost=697.55..697.55 rows=3 width=21) (actual time=5.962..5.963 rows=7.00 loops=1)
+ Sort  (cost=696.34..696.35 rows=3 width=21) (actual time=3.705..3.706 rows=7.00 loops=1)
    Sort Key: (count(*)) DESC, location_code
    Sort Method: quicksort  Memory: 25kB
    Buffers: shared hit=28
-   ->  GroupAggregate  (cost=633.38..697.52 rows=3 width=21) (actual time=4.816..5.954 rows=7.00 loops=1)
+   ->  GroupAggregate  (cost=632.30..696.32 rows=3 width=21) (actual time=3.173..3.701 rows=7.00 loops=1)
          Group Key: location_code
          Filter: (count(DISTINCT member_id) >= 50)
          Rows Removed by Filter: 1
          Buffers: shared hit=28
-         ->  Sort  (cost=633.38..649.39 rows=6404 width=9) (actual time=4.648..4.989 rows=6478.00 loops=1)
+         ->  Sort  (cost=632.30..648.28 rows=6392 width=9) (actual time=3.084..3.237 rows=6478.00 loops=1)
                Sort Key: location_code, member_id
                Sort Method: quicksort  Memory: 395kB
                Buffers: shared hit=28
-               ->  Index Only Scan using idx_desk_booking_date_loc_member on desk_booking  (cost=0.42..228.50 rows=6404 width=9) (actual time=0.020..0.622 rows=6478.00 loops=1)
+               ->  Index Only Scan using idx_desk_booking_date_loc_member on desk_booking  (cost=0.42..228.26 rows=6392 width=9) (actual time=0.016..0.410 rows=6478.00 loops=1)
                      Index Cond: ((booking_date >= '2026-03-01'::date) AND (booking_date < '2026-04-01'::date))
                      Heap Fetches: 0
                      Index Searches: 1
                      Buffers: shared hit=28
- Planning Time: 0.098 ms
- Execution Time: 6.081 ms
-(20 satýr)
+ Planning Time: 0.075 ms
+ Execution Time: 3.752 ms
+(20 rows)
 
